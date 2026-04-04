@@ -1,5 +1,5 @@
 terraform {
   backend "gcs" {
-    bucket  = "gdg-zurich-gke-nap-demo"
+    bucket = "gdg-zurich-gke-nap-demo"
   }
 }
