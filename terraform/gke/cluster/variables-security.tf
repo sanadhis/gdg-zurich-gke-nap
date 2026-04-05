@@ -24,6 +24,6 @@ variable "key_protection_level" {
 
 variable "disk_key_name" {
   type        = string
-  default     = "kubernetes-data"
+  default     = "kubernetes-disk"
   description = "Name of the KMS key used for K8s disk."
 }
