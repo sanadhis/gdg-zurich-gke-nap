@@ -112,7 +112,7 @@ variable "network_tag" {
 variable "disk_size_gb" {
   description = "Size of root disk."
   type        = number
-  default     = 50
+  default     = 25
 }
 
 variable "disk_type" {
