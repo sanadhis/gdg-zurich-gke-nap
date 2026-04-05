@@ -1,0 +1,52 @@
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: default
+spec:
+  activeMigration:
+    # Disable re-shuffling nodes to satisfy top node priorities
+    optimizeRulePriority: false
+    # Allow upgrade to bigger size if DaemonSet pod is not running
+    ensureAllDaemonSetPodsRunning: true
+  autoscalingPolicy:
+    consolidationDelayMinutes: 5
+    consolidationThreshold: 70
+  description: "default compute class"
+  nodePoolAutoCreation:
+    enabled: true
+  nodePoolConfig:
+    imageType: cos_containerd
+    serviceAccount: kubernetes-service-account@${TF_VAR_project_id}.iam.gserviceaccount.com
+    autoRepair: true
+    autoUpgrade: true
+    nodeLabels:
+      type: default
+  priorityDefaults:
+    location:
+      zones:
+        - ${TF_VAR_project_region}-a
+        - ${TF_VAR_project_region}-b
+        - ${TF_VAR_project_region}-c
+      locationPolicy: BALANCED
+  priorities:
+    - nodepools:
+      - "default"
+    - machineType: e2-standard-2
+      spot: true
+      storage:
+        bootDiskSize: 25
+        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/kubernetes-disk/cryptoKeys/kubernetes-disk
+        bootDiskType: pd-ssd
+    - machineType: t2d-standard-2
+      spot: true
+      storage:
+        bootDiskSize: 25
+        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/kubernetes-disk/cryptoKeys/kubernetes-disk
+        bootDiskType: pd-ssd
+    - machineType: n2-standard-2
+      spot: true
+      storage:
+        bootDiskSize: 25
+        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/kubernetes-disk/cryptoKeys/kubernetes-disk
+        bootDiskType: pd-ssd
+  whenUnsatisfiable: ScaleUpAnyway
