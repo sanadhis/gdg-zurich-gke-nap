@@ -89,7 +89,7 @@ variable "image_type" {
 variable "machine_type" {
   description = "Size of machine, change as needed."
   type        = string
-  default     = "n2-standard-4"
+  default     = "n2-standard-2"
 }
 
 variable "node_type" {
@@ -112,7 +112,7 @@ variable "network_tag" {
 variable "disk_size_gb" {
   description = "Size of root disk."
   type        = number
-  default     = 50
+  default     = 25
 }
 
 variable "disk_type" {
