@@ -89,7 +89,7 @@ variable "image_type" {
 variable "machine_type" {
   description = "Size of machine, change as needed."
   type        = string
-  default     = "n2-standard-4"
+  default     = "n2-standard-2"
 }
 
 variable "node_type" {

@@ -1,5 +1,5 @@
 resource "google_kms_key_ring" "kubernetes" {
-  name     = "kubernetes-disk"
+  name     = "gke"
   project  = var.project_id
   location = var.project_region
 }

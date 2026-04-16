@@ -39,8 +39,7 @@ module "gke_default_node_pool" {
   disk_key              = module.gke_cluster.kubernetes_disk_key
   network               = module.vpc.network.self_link
   network_tag           = module.gke_cluster.network_tag
-  machine_type          = "e2-standard-2"
-  pool_max_nodes        = 1
+  pool_max_nodes        = 2
   pool_min_nodes        = 1
   service_account_email = module.gke_cluster.kubernetes_serviceaccount
 }

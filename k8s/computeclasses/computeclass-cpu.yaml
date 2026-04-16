@@ -9,7 +9,7 @@ spec:
     # Allow upgrade to bigger size if DaemonSet pod is not running
     ensureAllDaemonSetPodsRunning: true
   autoscalingPolicy:
-    consolidationDelayMinutes: 5
+    consolidationDelayMinutes: 1
     consolidationThreshold: 70
   description: "cpu-heavy compute class"
   nodePoolAutoCreation:
@@ -37,7 +37,7 @@ spec:
       spot: true
       storage:
         bootDiskSize: 25
-        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/kubernetes-disk/cryptoKeys/kubernetes-disk
+        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/gke/cryptoKeys/kubernetes-data
         bootDiskType: pd-ssd
     - machineFamily: n2
       minCores: 2
@@ -45,7 +45,7 @@ spec:
       spot: true
       storage:
         bootDiskSize: 25
-        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/kubernetes-disk/cryptoKeys/kubernetes-disk
+        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/gke/cryptoKeys/kubernetes-data
         bootDiskType: pd-ssd
     - machineFamily: e2
       minCores: 2
@@ -53,6 +53,6 @@ spec:
       spot: true
       storage:
         bootDiskSize: 25
-        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/kubernetes-disk/cryptoKeys/kubernetes-disk
+        bootDiskKMSKey: projects/${TF_VAR_project_id}/locations/${TF_VAR_project_region}/keyRings/gke/cryptoKeys/kubernetes-data
         bootDiskType: pd-ssd
   whenUnsatisfiable: ScaleUpAnyway
